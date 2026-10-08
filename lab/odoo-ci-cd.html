@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staging CI/CD for Odoo · Sandi Gautama</title>
+  <meta name="description" content="A learning lab: deploying Odoo to a staging server from GitHub Actions, with a lint gate and an SSH key locked to one command.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">Sandi Gautama</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../lab.html" aria-current="page">Lab</a>
+      <a href="../about.html">About &amp; CV</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" type="button">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-head">
+    <div class="wrap">
+      <p class="crumb"><a href="../lab.html">Back to the lab</a></p>
+      <span class="tag">Learning lab</span>
+      <h1>Staging CI/CD for Odoo on GitHub Actions</h1>
+      <p class="lede">
+        I already deploy Odoo from Bitbucket with a webhook. This lab works out how to do the same from GitHub,
+        with a check that stops a broken module before it reaches the server.
+      </p>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap prose">
+
+      <h2>Three options, compared</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">A. Webhook</th><th scope="col">B. Actions + SSH</th><th scope="col">C. Self-hosted runner</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Lint before deploy</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Pull request check</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Logs in GitHub</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">SSH open to GitHub</th><td>No</td><td>Yes</td><td>No</td></tr>
+            <tr><th scope="row">Extra software on server</th><td>Webhook listener</td><td>Nothing</td><td>Runner service</td></tr>
+            <tr><th scope="row">Secret kept in GitHub</th><td>Webhook secret</td><td>SSH private key</td><td>None</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>I picked B as the default. C is the fallback when the server's SSH port can't be opened to GitHub.</p>
+
+      <h2>How option B flows</h2>
+      <pre>git push ─▶ pull request into staging ─▶ lint (no secrets, no server access)
+                       │ merge
+                       ▼
+          push to staging ─▶ lint ─▶ deploy ─ssh "deploy"─▶ ci-entry.sh ─▶ deploy.sh
+                                       └──▶ test ─ssh "test"─▶ run_module_tests.sh</pre>
+      <p>
+        The lint job checks that every <span class="id">__manifest__.py</span> parses and that all Python
+        compiles. It runs on pull requests, so a missing comma in a manifest fails the check before anyone
+        can merge it.
+      </p>
+
+      <h2>Two keys, kept apart</h2>
+      <p>Mixing these up is the most common mistake, so the guide treats them separately.</p>
+      <ul>
+        <li>The <b>CI key</b> lets GitHub's runner log in to the server. Its private half is a GitHub secret.
+          On the server it carries a forced command, so it can only ever run <code>deploy</code> or
+          <code>test</code>. Anything else, even <code>whoami</code>, is refused.</li>
+        <li>The <b>deploy key</b> lets the server pull from GitHub. It's read-only and lives on the server.</li>
+      </ul>
+
+      <h2>Details that matter</h2>
+      <ul>
+        <li>Only one deploy runs at a time. A new push waits instead of cancelling a deploy halfway.</li>
+        <li><code>deploy.sh</code> takes a lock, so a second trigger can't run on top of the first.</li>
+        <li>For production, a protected environment with required reviewers pauses the deploy until someone approves it.</li>
+        <li>Production gets its own secrets, so a staging job can never reach it.</li>
+      </ul>
+
+      <p class="muted" style="margin-top:2.5rem">
+        The lab repository has no real server behind it: a <code>DRY_RUN</code> setting makes the deploy and
+        test jobs print what they would run.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Have an Odoo project?</h2>
+      <p class="lede" style="margin-top:1rem">Email is the fastest way to reach me. I reply within a day.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="mailto:gautama.sandi@gmail.com"><span class="label">Email</span><span class="value">gautama.sandi@gmail.com</span></a></li>
+      <li><a href="tel:+6283890000877"><span class="label">Phone</span><span class="value">+62 838 9000 0877</span></a></li>
+      <li><a href="https://www.linkedin.com/in/sandi-gautama-76564b118" rel="me"><span class="label">LinkedIn</span><span class="value">sandi-gautama-76564b118</span></a></li>
+      <li><a href="https://github.com/sandigautama" rel="me"><span class="label">GitHub</span><span class="value">sandigautama</span></a></li>
+      <li><span><span class="label">Based in</span><span>Sunter Jaya, Jakarta Utara</span></span></li>
+    </ul>
+  </div>
+  <div class="wrap"><p class="fineprint">© 2026 Sandi Gautama</p></div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

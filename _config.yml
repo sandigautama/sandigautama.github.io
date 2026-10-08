@@ -1,0 +1,5 @@
+exclude:
+  - CLAUDE.md
+  - DESIGN.md
+  - .antislop
+  - .idea

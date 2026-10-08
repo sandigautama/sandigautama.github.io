@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sandi Gautama · Curriculum Vitae</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+
+<header class="head">
+  <div>
+    <h1>Sandi Gautama</h1>
+    <p class="role">Software Engineer · Odoo ERP</p>
+  </div>
+  <div class="contact">
+    <strong>gautama.sandi@gmail.com</strong><br>
+    +62 838 9000 0877<br>
+    Sunter Jaya, Jakarta Utara<br>
+    sandigautama.github.io<br>
+    linkedin.com/in/sandi-gautama-76564b118 · github.com/sandigautama
+  </div>
+</header>
+
+<div class="summary">
+  <p>
+    Software engineer with 10+ years in business software, almost all of it on Odoo, from version 8 to 19. I work on
+    both the technical and functional side: POS, Inventory, Sales, Accounting, Purchase, HR and CRM.
+  </p>
+  <p>
+    Companies have trusted me as the person in charge of production ERP systems and of moving them to new
+    infrastructure, including Blibli's migration from Odoo.sh to Google Cloud. Since January 2025 I work freelance,
+    building custom Odoo modules and the servers they run on. Before software, I spent six years as an electrical
+    maintenance engineer in a glass plant.
+  </p>
+</div>
+
+<h2>Experience</h2>
+
+<div class="job">
+  <div class="job-top"><h3>Freelance Odoo Developer</h3><span class="when">Jan 2025 to now · Remote</span></div>
+  <p class="org">DITAMA</p>
+  <ul>
+    <li>Built 120+ Odoo 18 Enterprise modules under my Tamadoo brand, covering CRM automation, WhatsApp integration, marketplace connectors for Tokopedia, Shopee and Blibli, POS add-ons and a web portal.</li>
+    <li>Custom modules, server setup and integrations for clients on Odoo 16 to 19, Community and Enterprise.</li>
+    <li>Deployment pipelines for Odoo on Bitbucket, plus a GitHub Actions version built as a lab.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-top"><h3>Software Development Engineer, ERP Platform</h3><span class="when">2022 to Jan 2025 · Jakarta</span></div>
+  <p class="org">Blibli (PT Global Digital Niaga)</p>
+  <ul>
+    <li>Owned the Odoo ERP used by 500+ internal users across 70+ offline stores: POS, Inventory, Sales, Accounting and Purchase.</li>
+    <li>Person in charge of the full migration from Odoo.sh to Google Cloud Platform: deployment, configuration and production checks.</li>
+    <li>Built Docker-based CI/CD with Jenkins for the self-hosted setup.</li>
+    <li>Integrated the ERP with BLIPOS, Seller Integration, ULP, X (Blibli's internal system) and GCS.</li>
+    <li>Led GEM (Global Elektronik Mitaprana) Phase 1 and the Sales Incentive System.</li>
+    <li>Trained store teams and new staff, and worked with internal and external stakeholders on scalability, security and performance.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-top"><h3>Program Developer, Senior Supervisor</h3><span class="when">2020 to 2022 · Jakarta</span></div>
+  <p class="org">PT MNC Innovation Center</p>
+  <ul>
+    <li>Maintained and extended Odoo across company departments.</li>
+    <li>Gathered requirements and matched ERP features to changing company needs.</li>
+    <li>Designed custom modules and automation to cut manual work.</li>
+    <li>Wrote documentation and trained end users for each rollout.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-top"><h3>Program Developer, Senior Supervisor</h3><span class="when">Nov 2019 to Nov 2020 · Jakarta</span></div>
+  <p class="org">PT MNC Land Tbk</p>
+  <ul>
+    <li>Led the Odoo development team for real estate operations.</li>
+    <li>Kept internal systems stable while delivering several projects at once.</li>
+    <li>Automated manual processes and built reporting for management decisions.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-top"><h3>Programmer &amp; Server Management Manager</h3><span class="when">Jun 2017 to Oct 2019</span></div>
+  <p class="org">Falinwa Group</p>
+  <ul>
+    <li>Ran Odoo implementations for trading and manufacturing clients.</li>
+    <li>Wrote and deployed custom modules in Python and PostgreSQL.</li>
+    <li>Managed the Linux servers: setup, security hardening, performance monitoring and backups.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-top"><h3>Programmer</h3><span class="when">Jun 2016 to Jun 2017</span></div>
+  <p class="org">PT Cybersama Technology</p>
+  <ul>
+    <li>Built and maintained web applications in PHP, Python, JavaScript and SQL for internal and external clients.</li>
+    <li>Turned client requirements into working software.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-top"><h3>Electrical Maintenance Engineer</h3><span class="when">Jun 2010 to Jan 2016 · Jakarta</span></div>
+  <p class="org">PT Asahimas Flat Glass Tbk</p>
+  <ul>
+    <li>Preventive and corrective maintenance on electrical systems in a glass production plant, keeping production lines running.</li>
+  </ul>
+</div>
+
+<h2>Selected lab work</h2>
+<p class="org" style="margin-bottom:6pt">Training builds with fictional companies. Details at sandigautama.github.io/lab.html</p>
+<dl class="kv">
+  <div><dt>Indonesian payroll on Odoo 18 <span class="id">l10n_id_hr_payroll</span></dt>
+    <dd>Full HR and payroll setup for a fictional manufacturer: BPJS Ketenagakerjaan and Kesehatan, PPh 21 with the TER method (PMK 168/2023), PKWT and PKWTT contracts, month-end payroll run.</dd></div>
+  <div><dt>Staging CI/CD for Odoo on GitHub Actions <span class="id">staging.yml</span></dt>
+    <dd>Manifest and syntax lint on pull requests, deploy on merge over an SSH key locked to a single command.</dd></div>
+  <div><dt>CRM lead priority scoring <span class="id">crm.lead</span></dt>
+    <dd>Odoo 18 module that scores leads by budget and source, moves hot leads automatically, and exposes a JSON-RPC endpoint to create leads.</dd></div>
+</dl>
+
+<h2>Skills</h2>
+<dl class="kv cols">
+  <div><dt>Odoo</dt><dd>Versions 8 to 19, Community and Enterprise. Python, OWL, QWeb, XML-RPC and JSON-RPC, Odoo.sh.</dd></div>
+  <div><dt>Business domains</dt><dd>POS, Inventory, Sales, Purchase, Accounting, HR and payroll, CRM, manufacturing, e-commerce operations.</dd></div>
+  <div><dt>Infrastructure</dt><dd>Linux servers, Docker and Compose, Jenkins, GitHub Actions, Nginx, Google Cloud Platform, AWS.</dd></div>
+  <div><dt>Integrations</dt><dd>REST APIs, WhatsApp Business API, Tokopedia, Shopee and Blibli marketplace APIs, Telegram bots.</dd></div>
+  <div><dt>Languages and data</dt><dd>Python, JavaScript, Java with Spring Boot, SQL. PostgreSQL, MySQL, SQL Server, MongoDB, Redis.</dd></div>
+  <div><dt>Working with people</dt><dd>User training, documentation, requirement analysis, leading small development teams.</dd></div>
+</dl>
+
+<h2>Education</h2>
+<dl class="kv cols">
+  <div><dt>Bachelor's degree, Information Technology</dt><dd>Bunda Mulia University, Jakarta · 2011 to 2015, graduated 2016</dd></div>
+  <div><dt>Electrical Communication</dt><dd>STM Strada, Jakarta · 2007 to 2010</dd></div>
+</dl>
+
+<h2>Languages</h2>
+<p>Bahasa Indonesia and English, both fluent.</p>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* Print styles for the CV and resume PDFs. Same type and colours as the site (see DESIGN.md). */
+@page { size: A4; margin: 14mm 15mm; }
+
+:root {
+  --ink: #17171B;
+  --ink-2: #4A4740;
+  --line: #D6CEBF;
+  --accent: #B23A0B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 9.6pt/1.45 "IBM Plex Sans", sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 26pt; line-height: 1; font-weight: 700; }
+h2 {
+  font-size: 12.5pt;
+  font-weight: 700;
+  padding-bottom: 3pt;
+  border-bottom: 1.5pt solid var(--ink);
+  margin: 14pt 0 8pt;
+}
+h3 { font-size: 10.5pt; font-weight: 600; }
+p { margin: 0 0 5pt; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 3pt 0 0; padding-left: 12pt; }
+li { margin-bottom: 2pt; }
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16pt;
+  padding-bottom: 10pt;
+  border-bottom: 3pt solid var(--accent);
+}
+.role { font-size: 11pt; color: var(--ink-2); margin-top: 5pt; }
+.contact { text-align: right; font-size: 8.8pt; line-height: 1.55; color: var(--ink-2); }
+.contact strong { color: var(--ink); font-weight: 600; }
+
+.summary { margin-top: 10pt; font-size: 10pt; }
+
+.job { break-inside: avoid; margin-bottom: 9pt; }
+.job-top { display: flex; justify-content: space-between; gap: 10pt; align-items: baseline; }
+.when { font-family: "IBM Plex Mono", monospace; font-size: 8.2pt; color: var(--ink-2); white-space: nowrap; }
+.org { color: var(--ink-2); margin: 1pt 0 0; }
+
+.id {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 8.2pt;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.2pt;
+  text-underline-offset: 2pt;
+}
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18pt; }
+.kv { margin: 0; }
+.kv div { break-inside: avoid; margin-bottom: 6pt; }
+.kv dt { font-weight: 600; }
+.kv dd { margin: 0; color: var(--ink-2); }
+
+.note { font-size: 8.2pt; color: var(--ink-2); margin-top: 12pt; }

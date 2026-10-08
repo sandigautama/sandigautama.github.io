@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indonesian payroll on Odoo 18 · Sandi Gautama</title>
+  <meta name="description" content="A training build: HR and payroll on Odoo 18 Enterprise configured for Indonesian regulations, BPJS and PPh 21 TER.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">Sandi Gautama</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../lab.html" aria-current="page">Lab</a>
+      <a href="../about.html">About &amp; CV</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" type="button">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-head">
+    <div class="wrap">
+      <p class="crumb"><a href="../lab.html">Back to the lab</a></p>
+      <span class="tag">Training build</span>
+      <h1>Indonesian payroll on Odoo 18</h1>
+      <p class="lede">
+        Odoo's payroll engine is generic. Making it pay people correctly in Indonesia means getting BPJS caps,
+        PPh 21 brackets and contract types right. I set up a full HR stack for a fictional manufacturer to
+        practise exactly that.
+      </p>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap prose">
+
+      <h2>The setup</h2>
+      <p>
+        The company is PT Maju Bersama Indonesia, a made-up electronics component manufacturer in Pulogadung,
+        Jakarta. A Python seeder creates 25 employees across nine departments, from the board of directors to
+        production operators on two shifts, each with a contract, a salary and a PTKP tax status. Every base
+        salary is above the 2025 Jakarta minimum wage.
+      </p>
+      <p>
+        Odoo 18 Enterprise runs the payroll, with the Indonesian localisation doing the regulated parts:
+        <span class="id">l10n_id_hr_payroll</span> for salary rules and
+        <span class="id">l10n_id_hr_payroll_account</span> to post payslips to the Indonesian chart of accounts.
+        Around them sit the standard modules for contracts, attendance, time off, expenses, recruitment,
+        skills and appraisals.
+      </p>
+
+      <h2>Contribution rates as configured</h2>
+      <p>Based on the 2025 regulations. Caps are on the monthly wage used for the calculation.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Programme</th><th scope="col">Company</th><th scope="col">Employee</th><th scope="col">Wage cap</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>BPJS JHT (old-age savings)</td><td>3.7%</td><td>2%</td><td>None</td></tr>
+            <tr><td>BPJS JP (pension)</td><td>2%</td><td>1%</td><td>Rp 10,042,300</td></tr>
+            <tr><td>BPJS JKK (work accident)</td><td>0.24% to 1.74% by risk class</td><td>None</td><td>None</td></tr>
+            <tr><td>BPJS JKM (death benefit)</td><td>0.3%</td><td>None</td><td>None</td></tr>
+            <tr><td>BPJS Kesehatan (health)</td><td>4%</td><td>1%</td><td>Rp 12,000,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>PPh 21 with the TER method</h2>
+      <p>
+        Since 2024, monthly income tax uses the average effective rate (TER) from PMK 168/2023 instead of
+        monthly progressive brackets. The rate depends on the employee's PTKP status and gross monthly income.
+        The payslip also deducts <i>biaya jabatan</i>, 5% of gross capped at Rp 500,000 a month, before tax.
+        The progressive brackets only come back for the year-end reconciliation.
+      </p>
+
+      <h2>The month-end run</h2>
+      <ol>
+        <li>Validate attendance work entries for the period.</li>
+        <li>Approve pending time off so it becomes work entries.</li>
+        <li>Generate work entries for all employees.</li>
+        <li>Enter variable inputs on each payslip: transport allowance by level, incentives, and THR in the Ramadan month.</li>
+        <li>Create a payslip batch on the <i>Indonesia: Regular Pay</i> structure.</li>
+        <li>Review and confirm each payslip.</li>
+        <li>Validate the batch, which posts the accounting journal entries automatically.</li>
+        <li>Export the transfer file for the bank.</li>
+        <li>Print payslips, and produce form 1721-A1 at year end.</li>
+      </ol>
+
+      <h2>Also covered</h2>
+      <ul>
+        <li>PKWTT (permanent) and PKWT (fixed-term) contracts, with fixed-term employees in the data.</li>
+        <li>Indonesian leave types and the 2025 public holiday calendar.</li>
+        <li>A reference list of the laws behind each rule, starting with UU 13/2003 on employment.</li>
+      </ul>
+
+      <p class="muted" style="margin-top:2.5rem">The company, people and figures in this build are fictional. No client data was used.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Have an Odoo project?</h2>
+      <p class="lede" style="margin-top:1rem">Email is the fastest way to reach me. I reply within a day.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="mailto:gautama.sandi@gmail.com"><span class="label">Email</span><span class="value">gautama.sandi@gmail.com</span></a></li>
+      <li><a href="tel:+6283890000877"><span class="label">Phone</span><span class="value">+62 838 9000 0877</span></a></li>
+      <li><a href="https://www.linkedin.com/in/sandi-gautama-76564b118" rel="me"><span class="label">LinkedIn</span><span class="value">sandi-gautama-76564b118</span></a></li>
+      <li><a href="https://github.com/sandigautama" rel="me"><span class="label">GitHub</span><span class="value">sandigautama</span></a></li>
+      <li><span><span class="label">Based in</span><span>Sunter Jaya, Jakarta Utara</span></span></li>
+    </ul>
+  </div>
+  <div class="wrap"><p class="fineprint">© 2026 Sandi Gautama</p></div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

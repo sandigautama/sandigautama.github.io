@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Studio concept sites · Sandi Gautama</title>
+  <meta name="description" content="Twelve concept landing pages for fictional Indonesian businesses, generated from one config file.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">Sandi Gautama</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../lab.html" aria-current="page">Lab</a>
+      <a href="../about.html">About &amp; CV</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" type="button">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-head">
+    <div class="wrap">
+      <p class="crumb"><a href="../lab.html">Back to the lab</a></p>
+      <span class="tag">Concept work</span>
+      <h1>Web Studio: 12 concept sites</h1>
+      <p class="lede">
+        Small Indonesian businesses often need a simple, fast company website. To practise building them
+        quickly, I made landing pages for twelve fictional ones, each a single self-contained page that deploys
+        anywhere without a build step.
+      </p>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>How they're made</h2>
+        <ul>
+          <li>One file, <span class="id">_tooling/configs.mjs</span>, holds every business's name, sections, copy and colours. A Node script turns it into twelve pages.</li>
+          <li>A second script pulls fitting photos from Pexels and records the credit for each image.</li>
+          <li>A third opens each page in a headless browser and shoots the hero and two sections into one showcase image, with a full-page miniature beside them.</li>
+        </ul>
+        <p>The twelve: construction, agri-export, cafe, dental clinic, property, logistics, fashion, law firm, restaurant, agency, manufacturing and school. Six of them are below.</p>
+      </div>
+
+      <div class="gallery">
+        <figure>
+          <img src="../assets/img/lab/03-cafe.webp" alt="Senjava, a coffee house concept: hero with a latte photo, menu cards and a photo gallery" width="1200" height="1350" loading="lazy">
+          <figcaption>Cafe: Senjava, a coffee house and roastery</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/lab/01-construction.webp" alt="Construction company concept site showcase" width="1200" height="1204" loading="lazy">
+          <figcaption>Construction company</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/lab/04-dental.webp" alt="Dental clinic concept site showcase" width="1200" height="1371" loading="lazy">
+          <figcaption>Dental clinic</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/lab/06-logistics.webp" alt="Logistics company concept site showcase" width="1200" height="1401" loading="lazy">
+          <figcaption>Logistics company</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/lab/08-law.webp" alt="Law firm concept site showcase" width="1200" height="1434" loading="lazy">
+          <figcaption>Law firm</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/lab/11-manufacturing.webp" alt="Manufacturing company concept site showcase" width="1200" height="1432" loading="lazy">
+          <figcaption>Manufacturer</figcaption>
+        </figure>
+      </div>
+
+      <p class="muted" style="margin-top:2.5rem">
+        All businesses, names and contact details in these pages are fictional. Photos are from Pexels under
+        the Pexels license.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Have an Odoo project?</h2>
+      <p class="lede" style="margin-top:1rem">Email is the fastest way to reach me. I reply within a day.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="mailto:gautama.sandi@gmail.com"><span class="label">Email</span><span class="value">gautama.sandi@gmail.com</span></a></li>
+      <li><a href="tel:+6283890000877"><span class="label">Phone</span><span class="value">+62 838 9000 0877</span></a></li>
+      <li><a href="https://www.linkedin.com/in/sandi-gautama-76564b118" rel="me"><span class="label">LinkedIn</span><span class="value">sandi-gautama-76564b118</span></a></li>
+      <li><a href="https://github.com/sandigautama" rel="me"><span class="label">GitHub</span><span class="value">sandigautama</span></a></li>
+      <li><span><span class="label">Based in</span><span>Sunter Jaya, Jakarta Utara</span></span></li>
+    </ul>
+  </div>
+  <div class="wrap"><p class="fineprint">© 2026 Sandi Gautama</p></div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

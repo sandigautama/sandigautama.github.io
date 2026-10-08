@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab · Sandi Gautama</title>
+  <meta name="description" content="Training builds, learning labs and personal projects by Sandi Gautama: Odoo payroll, CI/CD, concept websites and an Android app.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Sandi Gautama</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="lab.html" aria-current="page">Lab</a>
+      <a href="about.html">About &amp; CV</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" type="button">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-head">
+    <div class="wrap">
+      <h1>The lab</h1>
+      <p class="lede">
+        Things I build to learn, to test an idea, or for my own use. Every company and person in these
+        projects is fictional. Client systems stay private, so you won't find them here.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap entries">
+
+      <article class="entry wide">
+        <span class="tag">Training build</span>
+        <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem)">Indonesian payroll on Odoo 18</h2>
+        <p class="meta">Odoo 18 Enterprise · Python seeder · 2025</p>
+        <p>An HR and payroll setup for a fictional electronics manufacturer in Jakarta with 25 seeded employees
+          across nine departments. Salary rules follow BPJS Ketenagakerjaan, BPJS Kesehatan and PPh 21 with the
+          TER method, plus Indonesian leave types, the 2025 public holidays and PKWT / PKWTT contracts.</p>
+        <p><span class="id">l10n_id_hr_payroll</span></p>
+        <a class="more" href="lab/hr-payroll.html">Read how it's set up</a>
+      </article>
+
+      <article class="entry">
+        <span class="tag">Learning lab</span>
+        <h3>Staging CI/CD for Odoo on GitHub Actions</h3>
+        <p class="meta">GitHub Actions · SSH · Bash · 2026</p>
+        <p>Three ways to deploy Odoo from GitHub, compared, then one built end to end: lint on pull request,
+          deploy on merge, and a CI key locked to a single command.</p>
+        <p><span class="id">.github/workflows/staging.yml</span></p>
+        <a class="more" href="lab/odoo-ci-cd.html">How the pipeline works</a>
+      </article>
+
+      <article class="entry">
+        <span class="tag">Technical test</span>
+        <h3>CRM lead priority scoring</h3>
+        <p class="meta">Odoo 18 · Python · JSON-RPC</p>
+        <p>A module that adds budget and lead source to CRM leads, computes a priority score from them
+          (60% budget, 40% source), moves leads scoring 80 or more to a Hot stage, and exposes
+          <code>POST /api/crm/create</code> so other systems can create leads.</p>
+        <p><span class="id">crm.lead</span></p>
+      </article>
+
+      <article class="entry with-image wide">
+        <div style="display:grid;gap:0.75rem">
+          <span class="tag">Concept work</span>
+          <h3>Web Studio: 12 concept sites</h3>
+          <p class="meta">HTML · CSS · Node build scripts · Pexels photos</p>
+          <p>Landing pages for twelve fictional Indonesian businesses: construction, agri-export, a cafe, a dental
+            clinic, property, logistics, fashion, a law firm, a restaurant, an agency, a factory and a school. One
+            config file generates every page, and a script shoots each one into a showcase image.</p>
+          <a class="more" href="lab/web-studio.html">See the twelve sites</a>
+        </div>
+        <img src="assets/img/lab/11-manufacturing.webp" alt="Showcase of the manufacturing concept site" width="1200" height="1432" loading="lazy">
+      </article>
+
+      <article class="entry">
+        <span class="tag">Personal app</span>
+        <h3>Doeit: money and asset tracker</h3>
+        <p class="meta">Android · Java · Room</p>
+        <p>An offline Android app for logging income and expenses with tags, stepping through cash flow month by
+          month, and tracking assets such as mutual funds, stocks, gold and deposits. No account and no ads; the
+          data stays on the phone and exports to CSV.</p>
+      </article>
+
+      <article class="entry">
+        <span class="tag">Study notes</span>
+        <h3>Running AI models locally</h3>
+        <p class="meta">Ollama · LM Studio · Python</p>
+        <p>Notes on running open models on my own machine with Ollama and LM Studio, and a small content
+          pipeline that drafts scripts and SEO text with a local model, so nothing depends on a paid API.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="studying" style="padding-top:0">
+    <div class="wrap split">
+      <h2 id="studying">Currently studying</h2>
+      <ul class="plain-list">
+        <li>Odoo 18 Accounting and HR, functional side</li>
+        <li>Deploying Odoo 18 to production</li>
+        <li>Java with Spring Boot</li>
+        <li>CI/CD for Odoo on GitHub and Bitbucket</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Have an Odoo project?</h2>
+      <p class="lede" style="margin-top:1rem">Email is the fastest way to reach me. I reply within a day.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="mailto:gautama.sandi@gmail.com"><span class="label">Email</span><span class="value">gautama.sandi@gmail.com</span></a></li>
+      <li><a href="tel:+6283890000877"><span class="label">Phone</span><span class="value">+62 838 9000 0877</span></a></li>
+      <li><a href="https://www.linkedin.com/in/sandi-gautama-76564b118" rel="me"><span class="label">LinkedIn</span><span class="value">sandi-gautama-76564b118</span></a></li>
+      <li><a href="https://github.com/sandigautama" rel="me"><span class="label">GitHub</span><span class="value">sandigautama</span></a></li>
+      <li><span><span class="label">Based in</span><span>Sunter Jaya, Jakarta Utara</span></span></li>
+    </ul>
+  </div>
+  <div class="wrap"><p class="fineprint">© 2026 Sandi Gautama</p></div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
